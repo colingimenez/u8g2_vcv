@@ -2,6 +2,7 @@
 // Created by Colin Gimenez on 9/7/24.
 //
 
+#include <algorithm>
 #include <U8G2Widget.h>
 
 
