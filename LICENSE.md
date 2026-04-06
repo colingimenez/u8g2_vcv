@@ -34,7 +34,7 @@ POSSIBILITY OF SUCH DAMAGE.
 
 ## u8g2 Font Data
 
-The font data in `src/u8g2_fonts.cpp` and `include/u8g2_fonts.h` is derived
+The font data in `src/u8g2_fonts.cpp` is derived
 from the [olikraus/u8g2](https://github.com/olikraus/u8g2) library. The u8g2
 library code is licensed under the BSD 2-Clause License:
 

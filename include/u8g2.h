@@ -6,8 +6,12 @@
 #define FROBNITZ_U8G2_H
 
 #include <cstdint>
+#ifndef U8G2_FONT_SECTION
 #define U8G2_FONT_SECTION(name)
+#endif
+#ifndef U8X8_FONT_SECTION
 #define U8X8_FONT_SECTION(name)
+#endif
 
 extern const uint8_t u8g2_font_u8glib_4_tf[];
 extern const uint8_t u8g2_font_u8glib_4_tr[];

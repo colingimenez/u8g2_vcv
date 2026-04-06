@@ -25,7 +25,7 @@ add_executable(u8g2_vcv_tests
 # Test stubs directory comes FIRST so our rack.hpp is found before any real one
 target_include_directories(u8g2_vcv_tests PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}     # rack.hpp stub, test_helpers.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/../include  # U8G2Widget.h, U8g2lib.h, Print.h, u8g2_fonts.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/../include  # U8G2Widget.h, U8g2lib.h, Print.h
 )
 
 target_link_libraries(u8g2_vcv_tests PRIVATE Catch2::Catch2WithMain)

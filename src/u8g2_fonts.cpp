@@ -11,19 +11,12 @@
     https://github.com/olikraus/u8g2
 
   Copy csrc/u8g2_fonts.c into this location and rename to u8g2_fonts.cpp.
-  No modifications are needed — the U8G2_FONT_SECTION macro is defined below
-  for compatibility. See the u8g2 LICENSE and font group wiki for licensing
+  No modifications are needed. See the u8g2 LICENSE and font group wiki for licensing
   details on individual fonts:
 
     https://github.com/olikraus/u8g2/wiki/fntgrp
 */
-#include <u8g2_fonts.h>
-#ifndef U8G2_FONT_SECTION
-#define U8G2_FONT_SECTION(name)
-#endif
-#ifndef U8X8_FONT_SECTION
-#define U8X8_FONT_SECTION(name)
-#endif
+#include <u8g2.h>
 
 /*
   Fontname: -Misc-Fixed-Medium-R-Normal--10-100-75-75-C-60-ISO10646-1

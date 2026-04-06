@@ -21,8 +21,7 @@ u8g2_vcv/
 │   ├── SSD1306Board.h     # Physical SSD1306 OLED module widget
 │   ├── U8g2lib.h          # Abstract U8G2 base class (virtual API)
 │   ├── Print.h            # Arduino-compatible Print shim
-│   ├── u8g2.h             # Font data declarations
-│   └── u8g2_fonts.h       # Font externs (generated)
+│   └── u8g2.h             # Font data declarations
 ├── src/
 │   ├── U8G2Widget.cpp     # Display rendering, font decoding, glow effect
 │   ├── SSD1306Board.cpp   # PCB drawing (NanoVG)
