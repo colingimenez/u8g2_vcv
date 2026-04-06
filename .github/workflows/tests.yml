@@ -1,0 +1,43 @@
+name: Tests
+
+on:
+  push:
+    paths:
+      - 'include/**'
+      - 'src/**'
+      - 'tests/**'
+      - '.github/workflows/tests.yml'
+  pull_request:
+    paths:
+      - 'include/**'
+      - 'src/**'
+      - 'tests/**'
+      - '.github/workflows/tests.yml'
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        working-directory: tests
+        run: cmake -B build .
+
+      - name: Build
+        working-directory: tests
+        run: cmake --build build --config Release
+
+      - name: Run tests (Unix)
+        if: runner.os != 'Windows'
+        working-directory: tests
+        run: ./build/u8g2_vcv_tests --reporter console
+
+      - name: Run tests (Windows)
+        if: runner.os == 'Windows'
+        working-directory: tests
+        run: ./build/Release/u8g2_vcv_tests.exe --reporter console
