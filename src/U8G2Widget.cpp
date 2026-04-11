@@ -2,7 +2,6 @@
 // Created by Colin Gimenez on 9/7/24.
 //
 
-#include <algorithm>
 #include <U8G2Widget.h>
 
 
@@ -1706,6 +1705,33 @@ void U8G2Display::sendBuffer() {
     _buffer.store(completed, std::memory_order_release);
     std::memset(_temp_buffer, 0, DISPLAY_WIDTH_PX * DISPLAY_HEIGHT_PX / 8);
     markDirty();
+}
+
+bool U8G2Display::savePNG(const char *path) const {
+    const uint8_t *buf = _buffer.load(std::memory_order_acquire);
+    uint8_t pixels[DISPLAY_WIDTH_PX * DISPLAY_HEIGHT_PX * 4];
+
+    for (int y = 0; y < DISPLAY_HEIGHT_PX; y++) {
+        for (int x = 0; x < DISPLAY_WIDTH_PX; x++) {
+            const int i = (y * DISPLAY_WIDTH_PX + x) * 4;
+            const int srcX = _render_flip ? DISPLAY_WIDTH_PX - 1 - x : x;
+            const int srcY = _render_flip ? DISPLAY_HEIGHT_PX - 1 - y : y;
+            if (getBit(buf, srcY * DISPLAY_WIDTH_PX + srcX)) {
+                pixels[i + 0] = DISPLAY_COLOR_R;
+                pixels[i + 1] = DISPLAY_COLOR_G;
+                pixels[i + 2] = DISPLAY_COLOR_B;
+                pixels[i + 3] = _contrast;
+            } else {
+                pixels[i + 0] = 0;
+                pixels[i + 1] = 0;
+                pixels[i + 2] = 0;
+                pixels[i + 3] = 0xff;
+            }
+        }
+    }
+
+    return stbi_write_png(path, DISPLAY_WIDTH_PX, DISPLAY_HEIGHT_PX, 4,
+                          pixels, DISPLAY_WIDTH_PX * 4) != 0;
 }
 
 void U8G2Display::setFramebufferOwner(rack::FramebufferWidget *owner) {

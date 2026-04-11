@@ -6,8 +6,10 @@
 #define U8G2_VCV_U8G2WIDGET_H
 
 #include <atomic>
+#include <algorithm>
 #include <rack.hpp>
 #include <U8g2lib.h>
+#include <stb_image_write.h>
 
 #define DISPLAY_COLOR_BLUE 1
 #define DISPLAY_COLOR_WHITE 2
@@ -431,6 +433,11 @@ public:
     void sendBuffer() final;
 
     void setFramebufferOwner(rack::FramebufferWidget *owner);
+
+    /** Save the current display contents as a PNG file.
+     *  Writes an RGBA image at DISPLAY_WIDTH_PX x DISPLAY_HEIGHT_PX.
+     *  Returns true on success. */
+    bool savePNG(const char *path) const;
 };
 
 class U8G2DisplayBuffered : public rack::FramebufferWidget {
